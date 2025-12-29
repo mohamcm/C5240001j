@@ -1,0 +1,206 @@
+ {
+      font-family: Arial, sans-serif;
+      background: blue;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+    }
+
+    section {
+      background: #ffffff;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+    }
+
+    h2 {
+      color: #2c3e50;
+    }
+
+    button {
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+
+    ul li {
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    /* Boxes Style */
+    .container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .box {
+      width: 150px;
+      height: 150px;
+      background-color: blue;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Chapter 9: JavaScript Events and Validations</h1>
+
+<!-- 1. Click Event -->
+<section>
+  <h2>1. Click Event</h2>
+  <button id="clickBtn">Click Me</button>
+</section>
+
+<!-- 2. Inline Event -->
+<section>
+  <h2>2. Inline Event Handler</h2>
+  <button onclick="inlineMessage()">Inline Click</button>
+</section>
+
+<!-- 3. Mouse Events -->
+<section>
+  <h2>3. Mouse Events (Text)</h2>
+  <p id="hoverText">Hover over this text</p>
+</section>
+
+<!-- 4. Keyboard Events -->
+<section>
+  <h2>4. Keyboard Events</h2>
+  <input type="text" id="keyInput" placeholder="Type something">
+</section>
+
+<!-- 5. Focus & Blur -->
+<section>
+  <h2>5. Focus and Blur Events</h2>
+  <input type="text" id="focusInput" placeholder="Click here">
+</section>
+
+<!-- 6. Form Events -->
+<section>
+  <h2>6. Form Events & Validation</h2>
+  <form id="myForm">
+    <input type="text" id="username" placeholder="Username">
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<!-- 7. Document Event -->
+<section>
+  <h2>7. Document Event</h2>
+  <p>Check console for DOMContentLoaded</p>
+</section>
+
+<!-- 8. Window Event -->
+<section>
+  <h2>8. Window Resize Event</h2>
+  <p>Resize window and check console</p>
+</section>
+
+<!-- 9. Event Delegation -->
+<section>
+  <h2>9. Event Delegation</h2>
+  <ul id="menu">
+    <li>Home</li>
+    <li>About</li>
+    <li>Contact</li>
+  </ul>
+</section>
+
+<!-- 10. Mouse Events Boxes -->
+<section>
+  <h2>10. Mouse Events (Boxes)</h2>
+  <div class="container">
+    <div class="box">Box 1</div>
+    <div class="box">Box 2</div>
+    <div class="box">Box 3</div>
+  </div>
+</section>
+
+<script>
+  /* 1. Click Event */
+  document.getElementById("clickBtn").addEventListener("click", function () {
+    alert("Button clicked!");
+  });
+
+  /* 2. Inline Event */
+  function inlineMessage() {
+    alert("Inline event executed!");
+  }
+
+  /* 3. Mouse Events (Text) */
+  const hoverText = document.getElementById("hoverText");
+  hoverText.addEventListener("mouseover", function () {
+    hoverText.style.color = "red";
+  });
+  hoverText.addEventListener("mouseout", function () {
+    hoverText.style.color = "black";
+  });
+
+  /* 4. Keyboard Events */
+  const keyInput = document.getElementById("keyInput");
+  keyInput.addEventListener("keydown", function () {
+    console.log("Key down");
+  });
+  keyInput.addEventListener("keyup", function () {
+    console.log("Key up");
+  });
+
+  /* 5. Focus & Blur */
+  const focusInput = document.getElementById("focusInput");
+  focusInput.addEventListener("focus", function () {
+    focusInput.style.backgroundColor = "lightyellow";
+  });
+  focusInput.addEventListener("blur", function () {
+    focusInput.style.backgroundColor = "white";
+  });
+
+  /* 6. Form Validation */
+  document.getElementById("myForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const username = document.getElementById("username").value;
+    if (username === "") {
+      alert("Username is required");
+    } else {
+      alert("Form submitted successfully");
+    }
+  });
+
+  /* 7. Document Event */
+  document.addEventListener("DOMContentLoaded", function () {
+    console.log("Document fully loaded");
+  });
+
+  /* 8. Window Event */
+  window.addEventListener("resize", function () {
+    console.log("Window resized");
+  });
+
+  /* 9. Event Delegation */
+  document.getElementById("menu").addEventListener("click", function (event) {
+    if (event.target.tagName === "LI") {
+      alert("You clicked: " + event.target.textContent);
+    }
+  });
+
+  /* 10. Mouse Events (Boxes) */
+  const boxes = document.querySelectorAll(".box");
+  boxes.forEach(function (box) {
+    box.addEventListener("mouseover", function () {
+      box.style.backgroundColor = "green";
+    });
+    box.addEventListener("mouseout", function () {
+      box.style.backgroundColor = "blue";
+    });
+  });
